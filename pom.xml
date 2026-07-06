@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>dev.adirai</groupId>
+    <artifactId>mini-di</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>mini-di</name>
+    <description>
+        A Spring-style dependency injection container, built from scratch.
+        Undeniable artifact #1 — the Stage Manager.
+    </description>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!--
+            Plugin / dependency versions pinned deliberately for
+            corporate-mirror compatibility (e.g. Salesforce/Vlocity Nexus).
+            JUnit 5.8.2 + Surefire 2.22.2 are the long-stable "JUnit-5-supporting"
+            line, universally cached in corporate Maven mirrors. Newer pins
+            (Surefire 3.x, JUnit 5.10+) work fine against public Maven Central
+            but may not be in restrictive enterprise mirrors.
+        -->
+        <junit.version>5.8.2</junit.version>
+        <surefire.version>2.22.2</surefire.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${surefire.version}</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
